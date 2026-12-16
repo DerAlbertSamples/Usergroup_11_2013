@@ -45,9 +45,9 @@ namespace UserGroup
             };
             app.UseFacebookAuthentication(facebookOptions);
 
-            var googleAuthenticationOptions = new GoogleAuthenticationOptions()
+            var googleAuthenticationOptions = new GoogleOAuth2AuthenticationOptions()
             {
-                Provider = new GoogleAuthenticationProvider()
+                Provider = new GoogleOAuth2AuthenticationProvider()
                 {
                     OnAuthenticated = OnAuthenticated
                 }
@@ -64,7 +64,7 @@ namespace UserGroup
             return Task.FromResult(0);
         }
 
-        private Task OnAuthenticated(GoogleAuthenticatedContext googleAuthenticatedContext)
+        private Task OnAuthenticated(GoogleOAuth2AuthenticatedContext googleAuthenticatedContext)
         {
             var identity = googleAuthenticatedContext.Identity;
             return Task.FromResult<object>(null);

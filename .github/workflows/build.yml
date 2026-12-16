@@ -1,0 +1,32 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [fix/dependency-security-updates]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: nuget/setup-nuget@v2
+      - name: Install .NET 4.5 reference assemblies
+        shell: pwsh
+        run: |
+          nuget install Microsoft.NETFramework.ReferenceAssemblies.net45 -OutputDirectory "$env:RUNNER_TEMP\refasm"
+          $dll = Get-ChildItem "$env:RUNNER_TEMP\refasm" -Recurse -Filter mscorlib.dll | Where-Object { $_.FullName -match 'v4\.5' } | Select-Object -First 1
+          $dest = Join-Path "${env:ProgramFiles(x86)}" "Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item (Join-Path $dll.DirectoryName '*') $dest -Recurse -Force
+      - name: Restore
+        run: nuget restore UserGroup_11_2013.sln
+      - name: Build
+        run: msbuild UserGroup_11_2013.sln /p:Configuration=Release /m /p:DeployOnBuild=false
