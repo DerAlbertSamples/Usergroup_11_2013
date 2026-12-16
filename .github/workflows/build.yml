@@ -30,8 +30,3 @@ jobs:
         run: nuget restore UserGroup_11_2013.sln
       - name: Build
         run: msbuild UserGroup_11_2013.sln /p:Configuration=Release /m /p:DeployOnBuild=false
-      - name: Diagnose assembly versions
-        if: always()
-        shell: pwsh
-        run: |
-          Get-ChildItem packages -Recurse -Filter *.dll | Where-Object { $_.Name -match '^(Microsoft\.Data\.|System\.Spatial|Newtonsoft)' } | ForEach-Object { "$($_.FullName) => $([Reflection.AssemblyName]::GetAssemblyName($_.FullName).Version)" }
