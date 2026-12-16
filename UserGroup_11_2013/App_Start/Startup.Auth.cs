@@ -45,9 +45,9 @@ namespace UserGroup
             };
             app.UseFacebookAuthentication(facebookOptions);
 
-            var googleAuthenticationOptions = new GoogleAuthenticationOptions()
+            var googleAuthenticationOptions = new GoogleOAuth2AuthenticationOptions()
             {
-                Provider = new GoogleAuthenticationProvider()
+                Provider = new GoogleOAuth2AuthenticationProvider()
                 {
                     OnAuthenticated = OnAuthenticated
                 }
