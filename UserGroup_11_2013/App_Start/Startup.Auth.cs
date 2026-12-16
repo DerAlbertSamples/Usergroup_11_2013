@@ -64,7 +64,7 @@ namespace UserGroup
             return Task.FromResult(0);
         }
 
-        private Task OnAuthenticated(GoogleAuthenticatedContext googleAuthenticatedContext)
+        private Task OnAuthenticated(GoogleOAuth2AuthenticatedContext googleAuthenticatedContext)
         {
             var identity = googleAuthenticatedContext.Identity;
             return Task.FromResult<object>(null);
